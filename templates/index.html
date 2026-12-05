@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Profile Card Generator</h1>
+        <p>Create your own digital profile card</p>
+    </header>
+
+    <main class="container">
+        <section class="form-card">
+            <h2>Enter Your Details</h2>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('create_profile') }}" method="POST">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your name" maxlength="100" required>
+
+                <label for="bio">Your Bio</label>
+                <textarea id="bio" name="bio"
+                          placeholder="Write something about yourself"
+                          maxlength="500" required></textarea>
+
+                <label for="image_url">Profile Image URL</label>
+                <input type="url" id="image_url" name="image_url"
+                       placeholder="https://example.com/image.jpg" required>
+
+                <button type="submit">Generate Profile Card</button>
+            </form>
+
+            <a class="secondary-link" href="{{ url_for('profiles') }}">
+                View All Profiles
+            </a>
+        </section>
+    </main>
+
+    <footer>Built with Python Flask and SQLite</footer>
+</body>
+</html>

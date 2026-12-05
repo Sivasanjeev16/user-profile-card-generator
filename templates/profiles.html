@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Profiles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Your Profile Cards</h1>
+        <p>All created profiles</p>
+    </header>
+
+    <main class="container">
+        <a class="back-link" href="{{ url_for('home') }}">+ Create New Profile</a>
+
+        {% if profiles %}
+        <div class="profile-grid">
+            {% for profile in profiles %}
+            <article class="profile-card">
+                <img src="{{ profile['image_url'] }}"
+                     alt="Profile picture of {{ profile['name'] }}"
+                     referrerpolicy="no-referrer"
+                     onerror="this.src='https://placehold.co/300x200?text=Profile'">
+
+                <div class="profile-info">
+                    <h2>{{ profile['name'] }}</h2>
+                    <p>{{ profile['bio'] }}</p>
+                    <small>Profile ID: {{ profile['id'] }}</small>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+            <p class="empty">No profiles found. Create your first profile!</p>
+        {% endif %}
+    </main>
+
+    <footer>Profile Card Generator | Flask + SQLite</footer>
+</body>
+</html>
